@@ -1,6 +1,8 @@
 import { getProducts } from "@/lib/products";
 import ProductList from "@/components/ProductList";
 
+export const dynamic = "force-dynamic";
+
 export default async function HomePage() {
     const products = await getProducts();
 

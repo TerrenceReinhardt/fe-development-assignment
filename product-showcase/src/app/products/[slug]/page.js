@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { getProductById } from "@/lib/products";
 import FavoriteButton from "@/components/FavoriteButton";
 
+export const dynamic = "force-dynamic";
+
 export default async function ProductDetailPage({ params }) {
     const { slug } = await params;
 
