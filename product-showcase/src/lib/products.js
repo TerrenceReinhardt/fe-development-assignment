@@ -1,9 +1,8 @@
+
 const API_URL = "https://fakestoreapi.com/products";
 
 export async function getProducts() {
-    const response = await fetch(`${API_URL}?limit=5`, {
-        cache: "no-store"
-    });
+    const response = await fetch(`${API_URL}?limit=5`);
 
     if (!response.ok) {
         throw new Error(
@@ -15,12 +14,16 @@ export async function getProducts() {
 }
 
 export async function getProductById(id) {
-    const response = await fetch(`${API_URL}/${id}`, {
-        cache: "no-store"
-    });
+    const response = await fetch(`${API_URL}/${id}`);
+
+    if (response.status === 404) {
+        return null;
+    }
 
     if (!response.ok) {
-        return null;
+        throw new Error(
+            `Failed to fetch product: ${response.status}`
+        );
     }
 
     return response.json();

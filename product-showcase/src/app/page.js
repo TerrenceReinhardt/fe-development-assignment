@@ -1,10 +1,32 @@
+
+"use client";
+
+import { useState, useEffect } from "react";
 import { getProducts } from "@/lib/products";
 import ProductList from "@/components/ProductList";
 
-export const dynamic = "force-dynamic";
+export default function HomePage() {
+    const [products, setProducts] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
-export default async function HomePage() {
-    const products = await getProducts();
+    useEffect(() => {
+        async function loadProducts() {
+            try {
+                const data = await getProducts();
+                setProducts(data);
+            } catch (error) {
+                console.error(error);
+                setError(
+                    "Failed to load products. Please try again later."
+                );
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        loadProducts();
+    }, []);
 
     return (
         <main className="container">
@@ -21,7 +43,17 @@ export default async function HomePage() {
                 </p>
             </section>
 
-            <ProductList products={products} />
+            {loading ? (
+                <p className="empty-message">
+                    Loading products...
+                </p>
+            ) : error ? (
+                <p className="empty-message">
+                    {error}
+                </p>
+            ) : (
+                <ProductList products={products} />
+            )}
         </main>
     );
 }
